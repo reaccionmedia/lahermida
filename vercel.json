@@ -1,0 +1,12 @@
+{
+  "functions": {
+    "*.php": {
+      "runtime": "vercel-php@0.7.3"
+    }
+  },
+  "rewrites": [
+    { "source": "/", "destination": "/catalogo.php" },
+    { "source": "/data/:path*", "destination": "/catalogo.php" },
+    { "source": "/database/:path*", "destination": "/catalogo.php" }
+  ]
+}

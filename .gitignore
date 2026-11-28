@@ -1,0 +1,10 @@
+# Ignorar archivos pesados de diseño/PDF y temporales locales
+Datos/
+*.pdf
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+data/*.lock
+data/.env.php
+data/ratelimit/*.json
