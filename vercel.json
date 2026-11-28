@@ -1,12 +1,14 @@
 {
   "functions": {
-    "*.php": {
-      "runtime": "vercel-php@0.7.3"
+    "api/index.php": {
+      "runtime": "vercel-php@0.7.3",
+      "includeFiles": "{*.php,app/**,includes/**,data/lahermida.sqlite,views/**}"
     }
   },
   "rewrites": [
-    { "source": "/", "destination": "/catalogo.php" },
-    { "source": "/data/:path*", "destination": "/catalogo.php" },
-    { "source": "/database/:path*", "destination": "/catalogo.php" }
+    { "source": "/", "destination": "/api/index.php?__route=catalogo.php" },
+    { "source": "/:file([a-zA-Z0-9_-]+\\.php)", "destination": "/api/index.php?__route=:file" },
+    { "source": "/data/:path*", "destination": "/api/index.php?__route=catalogo.php" },
+    { "source": "/database/:path*", "destination": "/api/index.php?__route=catalogo.php" }
   ]
 }
